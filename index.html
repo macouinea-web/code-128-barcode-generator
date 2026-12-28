@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{background:#f6f6f0;color:#143b35;margin:0;font:17px/1.5 Arial}main{max-width:1120px;padding:28px;margin:auto}header,nav,.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #bcc9bf;padding-bottom:18px}header b{font-size:22px;letter-spacing:-1px}i{padding:0 13px;margin-right:12px;background:repeating-linear-gradient(90deg,#173735 0 2px,transparent 2px 4px,#173735 4px 9px,transparent 9px 12px)}a{color:#006555;text-underline-offset:4px}nav a{font-size:15px}h1{font:normal clamp(39px,5.5vw,70px)/1.02 Georgia;letter-spacing:-.035em;margin:39px 0 10px}p{margin:8px 0 18px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}section{background:white;padding:26px;border-radius:16px;border:1px solid #d3ded5;min-width:0}label,small{font-size:15px;display:block}label{font-weight:bold}input,button{color:inherit;font:inherit;padding:13px;border-radius:7px;border:1px solid #789d92}input{width:100%;margin:7px 0 6px;font:19px monospace;background:white;color:#142f2c}button{cursor:pointer;background:white;font:bold 15px Arial}button:hover{background:#dbebdd}button:disabled{opacity:.5;cursor:default}#save{background:#006453;color:white}#sample{background:#133934;color:white}.row{margin:19px 0}#wrap{display:flex;align-items:center;justify-content:center;min-height:165px;background:white;color:#163935;border-radius:9px;margin:14px 0}canvas{max-width:100%;height:auto}#error{color:#912f14}#match{color:#d9f3af;overflow-wrap:anywhere}h2{font-size:24px;line-height:1.2;margin:0 0 10px}#sheets{margin-top:38px}.paper{background:#ebefe6;border:0}.paper a{font-weight:bold}footer{font-size:14px;margin:28px 0}summary{cursor:pointer}pre{white-space:pre-wrap}strong{color:#0d5649}
 @media(max-width:780px){main{padding:16px}.grid{display:block}section{padding:17px;margin:14px 0}h1{margin-top:24px}#wrap{min-height:105px}nav{gap:12px}nav a{font-size:14px}}
 </style></head><body>
-<main><header><b><i></i>Shelf Proof</b><nav><a href="#sheets">Test sheets</a><a href="#batch">Excel batches</a></nav></header>
+<main><header><b><i></i>Shelf Proof</b><nav><a href="#sheets">Test sheets</a><a href="#batch">Excel batches</a><a href="repeat-rows-by-quantity.html">Repeat rows by quantity</a></nav></header>
 <h1>Free Code 128 barcode generator</h1>
 <p id="intro">Make a barcode for a shelf, bin or stock item. Your code stays in this browser.</p>
 <div class="grid"><section>
@@ -31,6 +31,7 @@
 <h2>Why does a scan read 41 instead of 000041?</h2><p>First compare the printed digits with your original ID. If Excel has removed the zeros, format the column as text before pasting the original values again. If the label is correct, scan into the box above to compare the text before it reaches your spreadsheet.</p>
 <p>Keep the white margins around your PNG. Avoid stretching it. Check a real print with your scanner. A text match alone cannot certify print quality. This generator does not assign retail identifiers or make UPC, EAN or GS1 labels.</p>
 <section id="batch"><h2>Printing different quantities from Excel?</h2>
+<p>Already have a Word label template? <a href="repeat-rows-by-quantity.html">Make one Excel row per label for free</a>.</p>
 <p>For one code, use the free PNG above. For a full sheet, paste three columns into the optional offline tool. Four handles, two clamps and three straps become nine labels, with the first slot set by you.</p>
 <p><strong>Shelf Proof for Windows Edge</strong> · 500 labels per run, the two sheet layouts above, short internal SKUs and a width check. Paste spreadsheet cells, not an XLSX file.</p>
 <a href="https://macouinea.gumroad.com/l/bulk-barcode-labels-excel?utm_source=shelfproof&amp;utm_medium=generator&amp;utm_campaign=sheet_test" rel="sponsored noreferrer">See the offline batch tool on Gumroad · CHF 7 once ↗</a></section>
@@ -52,7 +53,7 @@ const example=fromGuide?'000041':'WH-001';
 if(fromGuide){
  sku.value=example;
  el('intro').textContent='The Excel example starts with 000041. Try 41 in “Check a scan”, then 000041. To check your own label, enter its SKU and scan it with a keyboard scanner.';
- document.querySelector('#batch a').href='https://macouinea.gumroad.com/l/bulk-barcode-labels-excel?utm_source=pinterest&utm_medium=organic&utm_campaign=leading_zeros';
+ document.querySelector('#batch a[rel]').href='https://macouinea.gumroad.com/l/bulk-barcode-labels-excel?utm_source=pinterest&utm_medium=organic&utm_campaign=leading_zeros';
 }
 function compare(){
  const v=scan.value,s=sku.value;
